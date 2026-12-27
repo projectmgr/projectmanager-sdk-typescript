@@ -9,7 +9,7 @@
  * @author     ProjectManager.com <support@projectmanager.com>
  *             
  * @copyright  2023-2026 ProjectManager.com, Inc.
- * @version    2026.162.255
+ * @version    2026.166.362
  * @link       https://github.com/projectmgr/projectmanager-sdk-typescript
  */
 
@@ -17,8 +17,10 @@ export { ProjectManagerClient } from "./ProjectManagerClient.js";
 
 export { ApiKeyClient } from "./clients/ApiKeyClient.js";
 export { ChangesetClient } from "./clients/ChangesetClient.js";
+export { CountryClient } from "./clients/CountryClient.js";
 export { DiscussionClient } from "./clients/DiscussionClient.js";
 export { FileClient } from "./clients/FileClient.js";
+export { HolidaysClient } from "./clients/HolidaysClient.js";
 export { HomeFileClient } from "./clients/HomeFileClient.js";
 export { HourlyRateClient } from "./clients/HourlyRateClient.js";
 export { HourlyRatePeriodClient } from "./clients/HourlyRatePeriodClient.js";
@@ -41,6 +43,13 @@ export { NptTagClient } from "./clients/NptTagClient.js";
 export { NptTodosClient } from "./clients/NptTodosClient.js";
 export { ProjectClient } from "./clients/ProjectClient.js";
 export { ProjectChargeCodeClient } from "./clients/ProjectChargeCodeClient.js";
+export { ProjectCostClient } from "./clients/ProjectCostClient.js";
+export { ProjectCostCategoryClient } from "./clients/ProjectCostCategoryClient.js";
+export { ProjectCostCommentClient } from "./clients/ProjectCostCommentClient.js";
+export { ProjectCostFileClient } from "./clients/ProjectCostFileClient.js";
+export { ProjectCostHistoryClient } from "./clients/ProjectCostHistoryClient.js";
+export { ProjectCostTagClient } from "./clients/ProjectCostTagClient.js";
+export { ProjectCostUnitClient } from "./clients/ProjectCostUnitClient.js";
 export { ProjectCustomerClient } from "./clients/ProjectCustomerClient.js";
 export { ProjectFieldClient } from "./clients/ProjectFieldClient.js";
 export { ProjectFileClient } from "./clients/ProjectFileClient.js";
@@ -62,6 +71,7 @@ export { TaskClient } from "./clients/TaskClient.js";
 export { TaskAssigneeClient } from "./clients/TaskAssigneeClient.js";
 export { TaskFieldClient } from "./clients/TaskFieldClient.js";
 export { TaskFileClient } from "./clients/TaskFileClient.js";
+export { TaskLinkClient } from "./clients/TaskLinkClient.js";
 export { TaskMetadataClient } from "./clients/TaskMetadataClient.js";
 export { TaskRecurrencyClient } from "./clients/TaskRecurrencyClient.js";
 export { TaskStatusClient } from "./clients/TaskStatusClient.js";
@@ -70,6 +80,7 @@ export { TaskTodoClient } from "./clients/TaskTodoClient.js";
 export { TeamsClient } from "./clients/TeamsClient.js";
 export { TimesheetClient } from "./clients/TimesheetClient.js";
 export { UserRoleClient } from "./clients/UserRoleClient.js";
+export { WorkloadClient } from "./clients/WorkloadClient.js";
 export { WorkSpaceClient } from "./clients/WorkSpaceClient.js";
 
 export { AddProjectTeamMembersRequestDto } from "./models/AddProjectTeamMembersRequestDto.js";
@@ -96,13 +107,17 @@ export { DiscussionCommentDto } from "./models/DiscussionCommentDto.js";
 export { DiscussionCommentFileDto } from "./models/DiscussionCommentFileDto.js";
 export { DiscussionDataDto } from "./models/DiscussionDataDto.js";
 export { DiscussionEmoji } from "./models/DiscussionEmoji.js";
+export { EmojiDto } from "./models/EmojiDto.js";
 export { EntitlementDto } from "./models/EntitlementDto.js";
+export { EntityHistoryDto } from "./models/EntityHistoryDto.js";
 export { ExportDto } from "./models/ExportDto.js";
 export { ExportDueDateFilterDto } from "./models/ExportDueDateFilterDto.js";
 export { ExportPriorityFilterDto } from "./models/ExportPriorityFilterDto.js";
 export { FileDataDto } from "./models/FileDataDto.js";
 export { FileDto } from "./models/FileDto.js";
 export { GlobalHolidayDto } from "./models/GlobalHolidayDto.js";
+export { HistoryDataDto } from "./models/HistoryDataDto.js";
+export { HistoryUserDto } from "./models/HistoryUserDto.js";
 export { HolidayCreateDto } from "./models/HolidayCreateDto.js";
 export { HolidayDetailDto } from "./models/HolidayDetailDto.js";
 export { HolidayListItemDto } from "./models/HolidayListItemDto.js";
@@ -160,6 +175,24 @@ export { ProjectChangeStatusDto } from "./models/ProjectChangeStatusDto.js";
 export { ProjectChargeCodeCreateDto } from "./models/ProjectChargeCodeCreateDto.js";
 export { ProjectChargeCodeDto } from "./models/ProjectChargeCodeDto.js";
 export { ProjectChargeCodeUpdateDto } from "./models/ProjectChargeCodeUpdateDto.js";
+export { ProjectCostCategoryCreateDto } from "./models/ProjectCostCategoryCreateDto.js";
+export { ProjectCostCategoryDetailDto } from "./models/ProjectCostCategoryDetailDto.js";
+export { ProjectCostCategoryDto } from "./models/ProjectCostCategoryDto.js";
+export { ProjectCostCategoryUpdateDto } from "./models/ProjectCostCategoryUpdateDto.js";
+export { ProjectCostCommentCreateDto } from "./models/ProjectCostCommentCreateDto.js";
+export { ProjectCostCommentDto } from "./models/ProjectCostCommentDto.js";
+export { ProjectCostCommentUpdateDto } from "./models/ProjectCostCommentUpdateDto.js";
+export { ProjectCostCreateDto } from "./models/ProjectCostCreateDto.js";
+export { ProjectCostDto } from "./models/ProjectCostDto.js";
+export { ProjectCostFileDto } from "./models/ProjectCostFileDto.js";
+export { ProjectCostResourceDto } from "./models/ProjectCostResourceDto.js";
+export { ProjectCostTagDto } from "./models/ProjectCostTagDto.js";
+export { ProjectCostTaskDto } from "./models/ProjectCostTaskDto.js";
+export { ProjectCostUnitCreateDto } from "./models/ProjectCostUnitCreateDto.js";
+export { ProjectCostUnitDetailDto } from "./models/ProjectCostUnitDetailDto.js";
+export { ProjectCostUnitDto } from "./models/ProjectCostUnitDto.js";
+export { ProjectCostUnitUpdateDto } from "./models/ProjectCostUnitUpdateDto.js";
+export { ProjectCostUpdateDto } from "./models/ProjectCostUpdateDto.js";
 export { ProjectCreateAccessDto } from "./models/ProjectCreateAccessDto.js";
 export { ProjectCreateAccessMemberDto } from "./models/ProjectCreateAccessMemberDto.js";
 export { ProjectCreateDto } from "./models/ProjectCreateDto.js";
@@ -211,6 +244,9 @@ export { ResourceSkillDto } from "./models/ResourceSkillDto.js";
 export { ResourceTeamDto } from "./models/ResourceTeamDto.js";
 export { ResourceUpdateDto } from "./models/ResourceUpdateDto.js";
 export { ResourceWorkingDaysHours } from "./models/ResourceWorkingDaysHours.js";
+export { ResourceWorkloadAllocationDto } from "./models/ResourceWorkloadAllocationDto.js";
+export { ResourceWorkloadTaskAssignmentDto } from "./models/ResourceWorkloadTaskAssignmentDto.js";
+export { ResourceWorkloadTaskDetailsDto } from "./models/ResourceWorkloadTaskDetailsDto.js";
 export { RiskAssignmentDto } from "./models/RiskAssignmentDto.js";
 export { RiskCreateDto } from "./models/RiskCreateDto.js";
 export { RiskDetailsDto } from "./models/RiskDetailsDto.js";
@@ -241,6 +277,9 @@ export { TaskFieldProjectDto } from "./models/TaskFieldProjectDto.js";
 export { TaskFieldValueDto } from "./models/TaskFieldValueDto.js";
 export { TaskFieldValueTaskDto } from "./models/TaskFieldValueTaskDto.js";
 export { TaskFileDto } from "./models/TaskFileDto.js";
+export { TaskLinkCreateDto } from "./models/TaskLinkCreateDto.js";
+export { TaskLinkDto } from "./models/TaskLinkDto.js";
+export { TaskLinkUpdateDto } from "./models/TaskLinkUpdateDto.js";
 export { TaskMetadataSearchDto } from "./models/TaskMetadataSearchDto.js";
 export { TaskMetadataUpdateDto } from "./models/TaskMetadataUpdateDto.js";
 export { TaskOwnerDto } from "./models/TaskOwnerDto.js";

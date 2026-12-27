@@ -8,14 +8,16 @@
  *
  * @author     ProjectManager.com <support@projectmanager.com>
  * @copyright  2023-2026 ProjectManager.com, Inc.
- * @version    2026.162.255
+ * @version    2026.166.362
  * @link       https://github.com/projectmgr/projectmanager-sdk-typescript
  */
 
 import { ApiKeyClient } from "./index.js";
 import { ChangesetClient } from "./index.js";
+import { CountryClient } from "./index.js";
 import { DiscussionClient } from "./index.js";
 import { FileClient } from "./index.js";
+import { HolidaysClient } from "./index.js";
 import { HomeFileClient } from "./index.js";
 import { HourlyRateClient } from "./index.js";
 import { HourlyRatePeriodClient } from "./index.js";
@@ -38,6 +40,13 @@ import { NptTagClient } from "./index.js";
 import { NptTodosClient } from "./index.js";
 import { ProjectClient } from "./index.js";
 import { ProjectChargeCodeClient } from "./index.js";
+import { ProjectCostClient } from "./index.js";
+import { ProjectCostCategoryClient } from "./index.js";
+import { ProjectCostCommentClient } from "./index.js";
+import { ProjectCostFileClient } from "./index.js";
+import { ProjectCostHistoryClient } from "./index.js";
+import { ProjectCostTagClient } from "./index.js";
+import { ProjectCostUnitClient } from "./index.js";
 import { ProjectCustomerClient } from "./index.js";
 import { ProjectFieldClient } from "./index.js";
 import { ProjectFileClient } from "./index.js";
@@ -59,6 +68,7 @@ import { TaskClient } from "./index.js";
 import { TaskAssigneeClient } from "./index.js";
 import { TaskFieldClient } from "./index.js";
 import { TaskFileClient } from "./index.js";
+import { TaskLinkClient } from "./index.js";
 import { TaskMetadataClient } from "./index.js";
 import { TaskRecurrencyClient } from "./index.js";
 import { TaskStatusClient } from "./index.js";
@@ -67,6 +77,7 @@ import { TaskTodoClient } from "./index.js";
 import { TeamsClient } from "./index.js";
 import { TimesheetClient } from "./index.js";
 import { UserRoleClient } from "./index.js";
+import { WorkloadClient } from "./index.js";
 import { WorkSpaceClient } from "./index.js";
 import { AstroResult } from "./index.js";
 
@@ -96,7 +107,7 @@ export class ProjectManagerClient {
 
   // The URL of the environment we will use
   private readonly serverUrl: string;
-  private readonly version: string = "2026.162.255";
+  private readonly version: string = "2026.166.362";
   private bearerToken: string | null = null;
   private sdkName = "TypeScript";
   private appName: string | null = null;
@@ -104,8 +115,10 @@ export class ProjectManagerClient {
 
   public readonly ApiKey: ApiKeyClient;
   public readonly Changeset: ChangesetClient;
+  public readonly Country: CountryClient;
   public readonly Discussion: DiscussionClient;
   public readonly File: FileClient;
+  public readonly Holidays: HolidaysClient;
   public readonly HomeFile: HomeFileClient;
   public readonly HourlyRate: HourlyRateClient;
   public readonly HourlyRatePeriod: HourlyRatePeriodClient;
@@ -128,6 +141,13 @@ export class ProjectManagerClient {
   public readonly NptTodos: NptTodosClient;
   public readonly Project: ProjectClient;
   public readonly ProjectChargeCode: ProjectChargeCodeClient;
+  public readonly ProjectCost: ProjectCostClient;
+  public readonly ProjectCostCategory: ProjectCostCategoryClient;
+  public readonly ProjectCostComment: ProjectCostCommentClient;
+  public readonly ProjectCostFile: ProjectCostFileClient;
+  public readonly ProjectCostHistory: ProjectCostHistoryClient;
+  public readonly ProjectCostTag: ProjectCostTagClient;
+  public readonly ProjectCostUnit: ProjectCostUnitClient;
   public readonly ProjectCustomer: ProjectCustomerClient;
   public readonly ProjectField: ProjectFieldClient;
   public readonly ProjectFile: ProjectFileClient;
@@ -149,6 +169,7 @@ export class ProjectManagerClient {
   public readonly TaskAssignee: TaskAssigneeClient;
   public readonly TaskField: TaskFieldClient;
   public readonly TaskFile: TaskFileClient;
+  public readonly TaskLink: TaskLinkClient;
   public readonly TaskMetadata: TaskMetadataClient;
   public readonly TaskRecurrency: TaskRecurrencyClient;
   public readonly TaskStatus: TaskStatusClient;
@@ -157,6 +178,7 @@ export class ProjectManagerClient {
   public readonly Teams: TeamsClient;
   public readonly Timesheet: TimesheetClient;
   public readonly UserRole: UserRoleClient;
+  public readonly Workload: WorkloadClient;
   public readonly WorkSpace: WorkSpaceClient;
 
   /** 
@@ -167,8 +189,10 @@ export class ProjectManagerClient {
 
     this.ApiKey = new ApiKeyClient(this);
     this.Changeset = new ChangesetClient(this);
+    this.Country = new CountryClient(this);
     this.Discussion = new DiscussionClient(this);
     this.File = new FileClient(this);
+    this.Holidays = new HolidaysClient(this);
     this.HomeFile = new HomeFileClient(this);
     this.HourlyRate = new HourlyRateClient(this);
     this.HourlyRatePeriod = new HourlyRatePeriodClient(this);
@@ -191,6 +215,13 @@ export class ProjectManagerClient {
     this.NptTodos = new NptTodosClient(this);
     this.Project = new ProjectClient(this);
     this.ProjectChargeCode = new ProjectChargeCodeClient(this);
+    this.ProjectCost = new ProjectCostClient(this);
+    this.ProjectCostCategory = new ProjectCostCategoryClient(this);
+    this.ProjectCostComment = new ProjectCostCommentClient(this);
+    this.ProjectCostFile = new ProjectCostFileClient(this);
+    this.ProjectCostHistory = new ProjectCostHistoryClient(this);
+    this.ProjectCostTag = new ProjectCostTagClient(this);
+    this.ProjectCostUnit = new ProjectCostUnitClient(this);
     this.ProjectCustomer = new ProjectCustomerClient(this);
     this.ProjectField = new ProjectFieldClient(this);
     this.ProjectFile = new ProjectFileClient(this);
@@ -212,6 +243,7 @@ export class ProjectManagerClient {
     this.TaskAssignee = new TaskAssigneeClient(this);
     this.TaskField = new TaskFieldClient(this);
     this.TaskFile = new TaskFileClient(this);
+    this.TaskLink = new TaskLinkClient(this);
     this.TaskMetadata = new TaskMetadataClient(this);
     this.TaskRecurrency = new TaskRecurrencyClient(this);
     this.TaskStatus = new TaskStatusClient(this);
@@ -220,6 +252,7 @@ export class ProjectManagerClient {
     this.Teams = new TeamsClient(this);
     this.Timesheet = new TimesheetClient(this);
     this.UserRole = new UserRoleClient(this);
+    this.Workload = new WorkloadClient(this);
     this.WorkSpace = new WorkSpaceClient(this);
   }
 
